@@ -14,6 +14,9 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
 
+const champRecherche = trouver<HTMLInputElement>("#recherche");
+const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+
 // Fabrique la carte d'un produit
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -39,8 +42,26 @@ function creerCarte(produit: Produit): HTMLElement {
   return carte;
 }
 
-function afficherCatalogue(): void {
-  zoneCatalogue.replaceChildren(...catalogue.map(creerCarte));
+function produitsAffiches(): Produit[] {
+  const texte = champRecherche.value.trim().toLowerCase();
+  const categorie = filtreCategorie.value;
+  return catalogue.filter((p) => {
+    const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
+    const bonNom = p.nom.toLowerCase().includes(texte);
+    return bonneCategorie && bonNom;
+  });
 }
+
+function afficherCatalogue(): void {
+  const produits = produitsAffiches();
+  if (produits.length === 0) {
+    zoneCatalogue.textContent = "Aucun produit ne correspond à votre recherche.";
+    return;
+  }
+  zoneCatalogue.replaceChildren(...produits.map(creerCarte));
+}
+
+champRecherche.addEventListener("input", afficherCatalogue);
+filtreCategorie.addEventListener("change", afficherCatalogue);
 
 afficherCatalogue();
