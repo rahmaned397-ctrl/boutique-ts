@@ -1,7 +1,7 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
 import { formatPrix } from "./outils.ts";
-import { ajouterAuPanier, nombreArticles, retirerDuPanier, totalPanier } from "./panier.ts";
+import { ajouterAuPanier, nombreArticles, quantiteDans, retirerDuPanier, totalPanier } from "./panier.ts";
 import type { LignePanier, Produit } from "./types.ts";
 
 // 1. Les éléments de la page
@@ -37,20 +37,29 @@ function creerCarte(produit: Produit): HTMLElement {
   prix.className = "prix";
   prix.textContent = formatPrix(produit.prix);
 
+  const reste = produit.stock - quantiteDans(panier, produit.id);
+  const stock = document.createElement("p");
   const bouton = document.createElement("button");
   bouton.type = "button";
+  bouton.textContent = "Ajouter au panier";
+
   if (produit.stock === 0) {
+    stock.textContent = "Rupture de stock";
     bouton.textContent = "Épuisé";
     bouton.disabled = true;
+  } else if (reste === 0) {
+    stock.textContent = "Tout le stock est dans votre panier";
+    bouton.textContent = "Stock atteint";
+    bouton.disabled = true;
   } else {
-    bouton.textContent = "Ajouter au panier";
+    stock.textContent = reste <= 3 ? `Plus que ${reste} disponible(s)` : `En stock : ${reste}`;
     bouton.addEventListener("click", () => {
       panier = ajouterAuPanier(panier, produit);
-      afficherPanier();
+      mettreAJour();
     });
   }
 
-  carte.append(titre, prix, bouton);
+  carte.append(titre, prix, stock, bouton);
   return carte;
 }
 
@@ -83,7 +92,7 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   retirer.textContent = "Retirer";
   retirer.addEventListener("click", () => {
     panier = retirerDuPanier(panier, ligne.produit.id);
-    afficherPanier();
+    mettreAJour();
   });
 
   li.append(retirer);
@@ -98,6 +107,11 @@ function afficherPanier(): void {
   compteur.textContent = String(nombreArticles(panier));
 }
 
+function mettreAJour(): void {
+  afficherCatalogue();
+  afficherPanier();
+}
+
 // 5. Les événements et le premier affichage
 champRecherche.addEventListener("input", afficherCatalogue);
 filtreCategorie.addEventListener("change", afficherCatalogue);
@@ -105,7 +119,7 @@ filtreCategorie.addEventListener("change", afficherCatalogue);
 boutonVider.addEventListener("click", () => {
   if (confirm("Vider tout le panier ?")) {
     panier = [];
-    afficherPanier();
+    mettreAJour();
   }
 });
 
