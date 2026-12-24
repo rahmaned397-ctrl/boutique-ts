@@ -1,4 +1,22 @@
-import type { LignePanier, Produit } from "./types.ts";
+import type { LignePanier, Produit, Resume } from "./types.ts";
+
+export const CODE_PROMO = "TERANGA10";
+export const TAUX_REMISE = 0.1;
+export const SEUIL_LIVRAISON_OFFERTE = 30000;
+export const FRAIS_LIVRAISON = 2000;
+
+export function codeValide(code: string): boolean {
+  return code.trim().toUpperCase() === CODE_PROMO;
+}
+
+export function resumeCommande(panier: LignePanier[], code: string): Resume {
+  const sousTotal = totalPanier(panier);
+  const remise = codeValide(code) ? Math.round(sousTotal * TAUX_REMISE) : 0;
+  const apresRemise = sousTotal - remise;
+  const offerte = panier.length === 0 || apresRemise >= SEUIL_LIVRAISON_OFFERTE;
+  const livraison = offerte ? 0 : FRAIS_LIVRAISON;
+  return { sousTotal, remise, livraison, total: apresRemise + livraison };
+}
 
 // Ces fonctions ne modifient jamais le tableau reçu : elles en renvoient un nouveau.
 
