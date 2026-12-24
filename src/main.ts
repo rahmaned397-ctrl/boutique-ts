@@ -1,6 +1,6 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { estTri, formatPrix, trierProduits } from "./outils.ts";
+import { estTri, formatPrix, panierVersTexte, texteVersPanier, trierProduits } from "./outils.ts";
 import type { LignePanier, Produit, Tri } from "./types.ts";
 import { ajouterAuPanier, changerQuantite, codeValide, nombreArticles, quantiteDans, resumeCommande, retirerDuPanier } from "./panier.ts";
 
@@ -31,7 +31,8 @@ const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
 
 // 2. L'état : le contenu du panier
-let panier: LignePanier[] = [];
+const CLE_PANIER = "boutique-panier";
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem(CLE_PANIER), catalogue);
 let tri: Tri = "aucun";
 let codePromo = "";
 
@@ -144,6 +145,7 @@ function afficherPanier(): void {
 }
 
 function mettreAJour(): void {
+  localStorage.setItem(CLE_PANIER, panierVersTexte(panier));
   afficherCatalogue();
   afficherPanier();
 }
