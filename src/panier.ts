@@ -31,3 +31,13 @@ export function nombreArticles(panier: LignePanier[]): number {
 export function totalPanier(panier: LignePanier[]): number {
   return panier.reduce((total, ligne) => total + ligne.produit.prix * ligne.quantite, 0);
 }
+
+export function changerQuantite(panier: LignePanier[], idProduit: number, ecart: number): LignePanier[] {
+  return panier
+    .map((ligne) =>
+      ligne.produit.id === idProduit
+        ? { ...ligne, quantite: Math.min(ligne.quantite + ecart, ligne.produit.stock) }
+        : ligne,
+    )
+    .filter((ligne) => ligne.quantite > 0);
+}
