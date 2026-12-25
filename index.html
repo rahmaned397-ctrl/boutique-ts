@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/boutique-ts/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-boutique</title>
+  <script type="module" crossorigin src="/boutique-ts/assets/index-Cr39SUZQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/boutique-ts/assets/index-CEVTXlLO.css">
+</head>
+
+<body>
+  <header class="entete">
+    <h1>Mini-boutique</h1>
+    <p>Panier : <span id="compteur">0</span> article(s)</p>
+  </header>
+
+  <main class="page">
+    <section>
+      <div class="filtres">
+        <input id="recherche" type="search" placeholder="Rechercher un produit" />
+        <select id="filtre-categorie">
+          <option value="toutes">Toutes les catégories</option>
+          <option value="vetements">Vêtements</option>
+          <option value="chaussures">Chaussures</option>
+          <option value="accessoires">Accessoires</option>
+          <option value="maison">Maison</option>
+        </select>
+        <select id="tri">
+          <option value="aucun">Ordre du catalogue</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+          <option value="nom">Nom (A à Z)</option>
+        </select>
+      </div>
+      <div id="catalogue" class="grille"></div>
+    </section>
+
+    <aside class="panier">
+      <h2>Mon panier</h2>
+      <p id="panier-vide">Votre panier est vide.</p>
+      <ul id="lignes-panier"></ul>
+      <form id="formulaire-promo">
+        <label for="code-promo">Code promo</label>
+        <input id="code-promo" type="text" />
+        <button type="submit">Appliquer</button>
+      </form>
+      <p id="message-promo"></p>
+      <p>Sous-total : <span id="sous-total"></span></p>
+      <p>Remise : <span id="remise"></span></p>
+      <p>Livraison : <span id="livraison"></span></p>
+      <p class="total">Total : <strong id="total"></strong></p>
+      <button id="vider" type="button">Vider le panier</button>
+    </aside>
+  </main>
+
+</body>
+
+</html>
