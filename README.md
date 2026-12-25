@@ -75,3 +75,7 @@ npm run build
 
 - `atelier-1` : fin de la partie 1
 - `atelier-1-partie-2` : fin de la partie 2
+
+## Site en ligne
+
+https://rahmaned397-ctrl.github.io/boutique-ts/
